@@ -1,0 +1,46 @@
+package yong.splearn.application.provided;
+
+import jakarta.transaction.Transactional;
+import jakarta.validation.ConstraintViolationException;
+import org.junit.jupiter.api.Test;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.context.annotation.Import;
+import yong.splearn.SplearnTestConfiguration;
+import yong.splearn.domain.*;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+
+@SpringBootTest
+@Transactional
+@Import(SplearnTestConfiguration.class)
+public record MemberRegisterTest(MemberRegister memberRegister) {
+
+    @Test
+    void register() {
+        Member member = memberRegister.register(MemberFixture.createMemberRegisterRequest());
+
+        assertThat(member.getId()).isNotNull();
+        assertThat(member.getStatus()).isEqualTo(MemberStatus.PENDING);
+    }
+
+    @Test
+    void duplicateEmailFail() {
+        Member member = memberRegister.register(MemberFixture.createMemberRegisterRequest());
+
+        assertThatThrownBy(() -> memberRegister.register(MemberFixture.createMemberRegisterRequest()))
+                .isInstanceOf(DuplicatedEmailException.class);
+    }
+
+    @Test
+    void memberRegisterRequestFail() {
+        invaild(new MemberRegisterRequest("yong@gmail.com", "yong", "longsecret"));
+        invaild(new MemberRegisterRequest("yong@gmail.com", "yong--------------------", "longsecret"));
+        invaild(new MemberRegisterRequest("yonggmail.com", "yong-----", "longsecret"));
+    }
+
+    private void invaild(MemberRegisterRequest invalid) {
+        assertThatThrownBy(() -> memberRegister.register(invalid))
+            .isInstanceOf(ConstraintViolationException.class);
+    }
+}
