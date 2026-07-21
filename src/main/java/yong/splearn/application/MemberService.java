@@ -3,6 +3,7 @@ package yong.splearn.application;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.validation.annotation.Validated;
 import yong.splearn.application.provided.MemberRegister;
 import yong.splearn.application.required.EmailSender;
 import yong.splearn.application.required.MemberRepository;
@@ -10,6 +11,7 @@ import yong.splearn.domain.*;
 
 @Service
 @Transactional
+@Validated
 @RequiredArgsConstructor
 public class MemberService implements MemberRegister {
     private final MemberRepository memberRepository;

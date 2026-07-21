@@ -1,14 +1,12 @@
 package yong.splearn.application.provided;
 
 import jakarta.transaction.Transactional;
+import jakarta.validation.ConstraintViolationException;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.context.annotation.Import;
 import yong.splearn.SplearnTestConfiguration;
-import yong.splearn.domain.DuplicatedEmailException;
-import yong.splearn.domain.Member;
-import yong.splearn.domain.MemberFixture;
-import yong.splearn.domain.MemberStatus;
+import yong.splearn.domain.*;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -32,5 +30,17 @@ public record MemberRegisterTest(MemberRegister memberRegister) {
 
         assertThatThrownBy(() -> memberRegister.register(MemberFixture.createMemberRegisterRequest()))
                 .isInstanceOf(DuplicatedEmailException.class);
+    }
+
+    @Test
+    void memberRegisterRequestFail() {
+        invaild(new MemberRegisterRequest("yong@gmail.com", "yong", "longsecret"));
+        invaild(new MemberRegisterRequest("yong@gmail.com", "yong--------------------", "longsecret"));
+        invaild(new MemberRegisterRequest("yonggmail.com", "yong-----", "longsecret"));
+    }
+
+    private void invaild(MemberRegisterRequest invalid) {
+        assertThatThrownBy(() -> memberRegister.register(invalid))
+            .isInstanceOf(ConstraintViolationException.class);
     }
 }

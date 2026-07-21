@@ -66,14 +66,14 @@ class MemberTest {
 
     @Test
     void verifyPassword() {
-        assertThat(member.verifyPassword("secret", passwordEncoder)).isTrue();
+        assertThat(member.verifyPassword("verylongsecret", passwordEncoder)).isTrue();
 
-        assertThat(member.verifyPassword("hello", passwordEncoder)).isFalse();
+        assertThat(member.verifyPassword("verylongsecret2", passwordEncoder)).isFalse();
     }
 
     @Test
     void changeNickname() {
-        assertThat(member.getNickname()).isEqualTo("yong");
+        assertThat(member.getNickname()).isEqualTo("yong----");
 
         member.changeNickname("Charlie");
 
