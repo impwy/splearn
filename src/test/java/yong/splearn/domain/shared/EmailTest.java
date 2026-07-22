@@ -1,4 +1,4 @@
-package yong.splearn.domain;
+package yong.splearn.domain.shared;
 
 import org.junit.jupiter.api.Test;
 

@@ -1,12 +1,12 @@
-package yong.splearn.application;
+package yong.splearn.application.member;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.validation.annotation.Validated;
-import yong.splearn.application.provided.MemberFinder;
-import yong.splearn.application.required.MemberRepository;
-import yong.splearn.domain.Member;
+import yong.splearn.application.member.provided.MemberFinder;
+import yong.splearn.application.member.required.MemberRepository;
+import yong.splearn.domain.member.Member;
 
 @Service
 @Transactional

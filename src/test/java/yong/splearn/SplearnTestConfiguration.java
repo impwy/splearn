@@ -2,9 +2,9 @@ package yong.splearn;
 
 import org.springframework.boot.test.context.TestConfiguration;
 import org.springframework.context.annotation.Bean;
-import yong.splearn.application.required.EmailSender;
-import yong.splearn.domain.MemberFixture;
-import yong.splearn.domain.PasswordEncoder;
+import yong.splearn.application.member.required.EmailSender;
+import yong.splearn.domain.member.MemberFixture;
+import yong.splearn.domain.member.PasswordEncoder;
 
 @TestConfiguration
 public class SplearnTestConfiguration {

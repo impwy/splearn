@@ -1,8 +1,8 @@
-package yong.splearn.application.required;
+package yong.splearn.application.member.required;
 
 import org.springframework.data.repository.Repository;
-import yong.splearn.domain.Email;
-import yong.splearn.domain.Member;
+import yong.splearn.domain.shared.Email;
+import yong.splearn.domain.member.Member;
 
 import java.util.Optional;
 

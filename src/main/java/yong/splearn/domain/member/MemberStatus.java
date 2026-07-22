@@ -1,4 +1,4 @@
-package yong.splearn.domain;
+package yong.splearn.domain.member;
 
 public enum MemberStatus {
     PENDING, ACTIVE, DEACTIVATED

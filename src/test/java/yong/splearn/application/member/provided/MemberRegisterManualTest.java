@@ -1,15 +1,15 @@
-package yong.splearn.application.provided;
+package yong.splearn.application.member.provided;
 
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 import org.springframework.test.util.ReflectionTestUtils;
-import yong.splearn.application.MemberModifyService;
-import yong.splearn.application.required.EmailSender;
-import yong.splearn.application.required.MemberRepository;
-import yong.splearn.domain.Email;
-import yong.splearn.domain.Member;
-import yong.splearn.domain.MemberFixture;
-import yong.splearn.domain.MemberStatus;
+import yong.splearn.application.member.MemberModifyService;
+import yong.splearn.application.member.required.EmailSender;
+import yong.splearn.application.member.required.MemberRepository;
+import yong.splearn.domain.shared.Email;
+import yong.splearn.domain.member.Member;
+import yong.splearn.domain.member.MemberFixture;
+import yong.splearn.domain.member.MemberStatus;
 
 import java.util.ArrayList;
 import java.util.List;

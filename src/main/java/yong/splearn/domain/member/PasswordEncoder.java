@@ -1,4 +1,4 @@
-package yong.splearn.domain;
+package yong.splearn.domain.member;
 
 public interface PasswordEncoder {
     String encode(String password);

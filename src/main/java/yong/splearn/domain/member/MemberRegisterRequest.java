@@ -1,4 +1,4 @@
-package yong.splearn.domain;
+package yong.splearn.domain.member;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.Size;
