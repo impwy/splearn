@@ -45,3 +45,8 @@ tasks.withType<Test> {
     useJUnitPlatform()
     jvmArgs("-javaagent:${mockitoAgent.asPath}")
 }
+
+
+spotbugs {
+    excludeFilter.set(file(path="${projectDir}/spotbugs-exclude-filter.xml"))
+}
