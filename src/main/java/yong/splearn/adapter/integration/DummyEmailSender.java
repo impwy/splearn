@@ -1,8 +1,8 @@
 package yong.splearn.adapter.integration;
 
 import org.springframework.stereotype.Component;
-import yong.splearn.application.required.EmailSender;
-import yong.splearn.domain.Email;
+import yong.splearn.application.member.required.EmailSender;
+import yong.splearn.domain.shared.Email;
 
 @Component
 public class DummyEmailSender implements EmailSender {

@@ -1,15 +1,15 @@
-package yong.splearn.application.provided;
+package yong.splearn.application.member.provided;
 
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 import org.springframework.test.util.ReflectionTestUtils;
-import yong.splearn.application.MemberService;
-import yong.splearn.application.required.EmailSender;
-import yong.splearn.application.required.MemberRepository;
-import yong.splearn.domain.Email;
-import yong.splearn.domain.Member;
-import yong.splearn.domain.MemberFixture;
-import yong.splearn.domain.MemberStatus;
+import yong.splearn.application.member.MemberModifyService;
+import yong.splearn.application.member.required.EmailSender;
+import yong.splearn.application.member.required.MemberRepository;
+import yong.splearn.domain.shared.Email;
+import yong.splearn.domain.member.Member;
+import yong.splearn.domain.member.MemberFixture;
+import yong.splearn.domain.member.MemberStatus;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -21,7 +21,8 @@ import static org.mockito.ArgumentMatchers.any;
 class MemberRegisterManualTest {
     @Test
     void registerTestStub() {
-        MemberRegister memberRegister = new MemberService(
+        MemberRegister memberRegister = new MemberModifyService(
+                new MemberFinderStub(),
                 new MemberRepositoryStub(),
                 new EmailSenderStub(),
                 MemberFixture.createPasswordEncoder()
@@ -37,7 +38,8 @@ class MemberRegisterManualTest {
     void registerTestMock() {
         EmailSenderMock emailSenderMock = new EmailSenderMock();
 
-        MemberRegister memberRegister = new MemberService(
+        MemberRegister memberRegister = new MemberModifyService(
+                new MemberFinderStub(),
                 new MemberRepositoryStub(),
                 emailSenderMock,
                 MemberFixture.createPasswordEncoder()
@@ -56,7 +58,8 @@ class MemberRegisterManualTest {
     void registerTestMockito() {
         EmailSender emailSenderMock = Mockito.mock(EmailSender.class);
 
-        MemberRegister memberRegister = new MemberService(
+        MemberRegister memberRegister = new MemberModifyService(
+                new MemberFinderStub(),
                 new MemberRepositoryStub(),
                 emailSenderMock,
                 MemberFixture.createPasswordEncoder()
@@ -70,6 +73,60 @@ class MemberRegisterManualTest {
         Mockito.verify(emailSenderMock).send(Mockito.eq(member.getEmail()), any(), any());
     }
 
+    @Test
+    void activateStub() {
+        MemberRegister memberRegister = new MemberModifyService(
+                new MemberFinderStub(),
+                new MemberRepositoryStub(),
+                new EmailSenderStub(),
+                MemberFixture.createPasswordEncoder()
+        );
+
+        Member member = memberRegister.register(MemberFixture.createMemberRegisterRequest());
+
+        member = memberRegister.activate(member.getId());
+
+        assertThat(member.getStatus()).isEqualTo(MemberStatus.ACTIVE);
+    }
+
+    @Test
+    void activateMockito() {
+        MemberFinder memberFinder = Mockito.mock(MemberFinder.class);
+        MemberRepository memberRepository = Mockito.mock(MemberRepository.class);
+        EmailSender emailSender = Mockito.mock(EmailSender.class);
+
+        Member member = Member.register(MemberFixture.createMemberRegisterRequest(),
+                MemberFixture.createPasswordEncoder());
+
+        ReflectionTestUtils.setField(member, "id", 1L);
+
+        Mockito.when(memberFinder.find(member.getId()))
+                .thenReturn(member);
+
+        MemberRegister memberRegister = new MemberModifyService(
+                memberFinder,
+                memberRepository,
+                emailSender,
+                MemberFixture.createPasswordEncoder()
+        );
+
+        memberRegister.activate(member.getId());
+
+        assertThat(member.getStatus()).isEqualTo(MemberStatus.ACTIVE);
+    }
+
+    static class MemberFinderStub implements MemberFinder {
+        @Override
+        public Member find(Long memberId) {
+            Member member = Member.register(MemberFixture.createMemberRegisterRequest(),
+                    MemberFixture.createPasswordEncoder());
+
+            ReflectionTestUtils.setField(member, "id", memberId);
+
+            return member;
+        }
+    }
+
     static class MemberRepositoryStub implements MemberRepository {
         @Override
         public Member save(Member member) {
@@ -79,6 +136,11 @@ class MemberRegisterManualTest {
 
         @Override
         public Optional<Member> findByEmail(Email email) {
+            return Optional.empty();
+        }
+
+        @Override
+        public Optional<Member> findById(Long memberId) {
             return Optional.empty();
         }
     }

@@ -1,13 +1,20 @@
 package yong.splearn;
 
 import org.junit.jupiter.api.Test;
-import org.springframework.boot.test.context.SpringBootTest;
+import org.mockito.MockedStatic;
+import org.mockito.Mockito;
+import org.springframework.boot.SpringApplication;
 
-@SpringBootTest
 class SplearnApplicationTests {
 
     @Test
-    void contextLoads() {
+    void run() {
+        try (MockedStatic<SpringApplication> mocked = Mockito.mockStatic(SpringApplication.class)) {
+
+            SplearnApplication.main(new String[0]);
+
+            mocked.verify(() -> SpringApplication.run(SplearnApplication.class, new String[0]));
+        }
     }
 
 }

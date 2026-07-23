@@ -1,6 +1,6 @@
-package yong.splearn.application.required;
+package yong.splearn.application.member.required;
 
-import yong.splearn.domain.Email;
+import yong.splearn.domain.shared.Email;
 
 /**
  * 이메일을 발송한다

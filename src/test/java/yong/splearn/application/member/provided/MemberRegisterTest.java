@@ -1,12 +1,13 @@
-package yong.splearn.application.provided;
+package yong.splearn.application.member.provided;
 
+import jakarta.persistence.EntityManager;
 import jakarta.transaction.Transactional;
 import jakarta.validation.ConstraintViolationException;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.context.annotation.Import;
 import yong.splearn.SplearnTestConfiguration;
-import yong.splearn.domain.*;
+import yong.splearn.domain.member.*;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -14,7 +15,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 @SpringBootTest
 @Transactional
 @Import(SplearnTestConfiguration.class)
-public record MemberRegisterTest(MemberRegister memberRegister) {
+record MemberRegisterTest(MemberRegister memberRegister, EntityManager entityManager) {
 
     @Test
     void register() {
@@ -26,20 +27,33 @@ public record MemberRegisterTest(MemberRegister memberRegister) {
 
     @Test
     void duplicateEmailFail() {
-        Member member = memberRegister.register(MemberFixture.createMemberRegisterRequest());
+        memberRegister.register(MemberFixture.createMemberRegisterRequest());
 
         assertThatThrownBy(() -> memberRegister.register(MemberFixture.createMemberRegisterRequest()))
                 .isInstanceOf(DuplicatedEmailException.class);
     }
 
     @Test
-    void memberRegisterRequestFail() {
-        invaild(new MemberRegisterRequest("yong@gmail.com", "yong", "longsecret"));
-        invaild(new MemberRegisterRequest("yong@gmail.com", "yong--------------------", "longsecret"));
-        invaild(new MemberRegisterRequest("yonggmail.com", "yong-----", "longsecret"));
+    void activate() {
+        Member member = memberRegister.register(MemberFixture.createMemberRegisterRequest());
+        entityManager.flush();
+        entityManager.clear();
+
+        member = memberRegister.activate(member.getId());
+
+        entityManager.flush();
+
+        assertThat(member.getStatus()).isEqualTo(MemberStatus.ACTIVE);
     }
 
-    private void invaild(MemberRegisterRequest invalid) {
+    @Test
+    void memberRegisterRequestFail() {
+        checkValidation(new MemberRegisterRequest("yong@gmail.com", "yong", "longsecret"));
+        checkValidation(new MemberRegisterRequest("yong@gmail.com", "yong--------------------", "longsecret"));
+        checkValidation(new MemberRegisterRequest("yonggmail.com", "yong-----", "longsecret"));
+    }
+
+    private void checkValidation(MemberRegisterRequest invalid) {
         assertThatThrownBy(() -> memberRegister.register(invalid))
             .isInstanceOf(ConstraintViolationException.class);
     }

@@ -1,4 +1,4 @@
-package yong.splearn.domain;
+package yong.splearn.domain.member;
 
 public class MemberFixture {
     public static MemberRegisterRequest createMemberRegisterRequest(String email) {
