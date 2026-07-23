@@ -6,7 +6,7 @@ import org.assertj.core.api.AssertProvider;
 import org.assertj.core.api.Assertions;
 import org.springframework.test.json.JsonPathValueAssert;
 
-import yong.splearn.domain.member.MemberRegisterRequest;
+import yong.splearn.application.member.provided.MemberRegisterRequest;
 
 public class AssertThatUtils {
     public static Consumer<AssertProvider<JsonPathValueAssert>> notNull() {

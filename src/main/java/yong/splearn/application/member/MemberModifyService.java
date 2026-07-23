@@ -13,7 +13,7 @@ import yong.splearn.domain.member.DuplicatedEmailException;
 import yong.splearn.domain.member.DuplicatedProfileException;
 import yong.splearn.domain.member.Member;
 import yong.splearn.domain.member.MemberInfoUpdateRequest;
-import yong.splearn.domain.member.MemberRegisterRequest;
+import yong.splearn.application.member.provided.MemberRegisterRequest;
 import yong.splearn.domain.member.PasswordEncoder;
 import yong.splearn.domain.member.Profile;
 import yong.splearn.domain.shared.Email;
@@ -32,7 +32,7 @@ public class MemberModifyService implements MemberRegister {
     public Member register(MemberRegisterRequest registerRequest) {
         checkDuplicateEmail(registerRequest);
 
-        Member member = Member.register(registerRequest, passwordEncoder);
+        Member member = Member.register(registerRequest.toInfo(), passwordEncoder);
 
         memberRepository.save(member);
 

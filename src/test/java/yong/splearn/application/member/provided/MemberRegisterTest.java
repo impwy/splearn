@@ -16,7 +16,6 @@ import yong.splearn.domain.member.DuplicatedProfileException;
 import yong.splearn.domain.member.Member;
 import yong.splearn.domain.member.MemberFixture;
 import yong.splearn.domain.member.MemberInfoUpdateRequest;
-import yong.splearn.domain.member.MemberRegisterRequest;
 import yong.splearn.domain.member.MemberStatus;
 
 @SpringBootTest

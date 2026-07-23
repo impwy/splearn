@@ -96,7 +96,7 @@ class MemberRegisterManualTest {
         MemberRepository memberRepository = Mockito.mock(MemberRepository.class);
         EmailSender emailSender = Mockito.mock(EmailSender.class);
 
-        Member member = Member.register(MemberFixture.createMemberRegisterRequest(),
+        Member member = Member.register(MemberFixture.createMemberRegisterRequest().toInfo(),
                 MemberFixture.createPasswordEncoder());
 
         ReflectionTestUtils.setField(member, "id", 1L);
@@ -119,7 +119,7 @@ class MemberRegisterManualTest {
     static class MemberFinderStub implements MemberFinder {
         @Override
         public Member find(Long memberId) {
-            Member member = Member.register(MemberFixture.createMemberRegisterRequest(),
+            Member member = Member.register(MemberFixture.createMemberRegisterRequest().toInfo(),
                     MemberFixture.createPasswordEncoder());
 
             ReflectionTestUtils.setField(member, "id", memberId);
