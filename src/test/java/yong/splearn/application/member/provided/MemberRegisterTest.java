@@ -104,13 +104,15 @@ record MemberRegisterTest(MemberRegister memberRegister, EntityManager entityMan
         // 기존 프로필 주소 변경 가능
         memberRegister.updateInfo(member.getId(), new MemberInfoUpdateRequest("Yong6", "yong100", "소개"));
 
-        // 프로필 주소를 제거하는 것 가능
-        memberRegister.updateInfo(member.getId(), new MemberInfoUpdateRequest("Yong6", "", "소개"));
-
         // 프로필 주소 중복 허용하지 않음
         assertThatThrownBy(() -> {
             memberRegister.updateInfo(member.getId(), new MemberInfoUpdateRequest("Yong6", "yong101", "소개"));
         }).isInstanceOf(DuplicatedProfileException.class);
+
+        // 프로필 주소를 제거하는 것 가능
+        memberRegister.updateInfo(member.getId(), new MemberInfoUpdateRequest("Yong6", "", "소개"));
+        memberRegister.updateInfo(member2.getId(), new MemberInfoUpdateRequest("Yong6", "", "소개"));
+        entityManager.flush();
     }
 
     @Test

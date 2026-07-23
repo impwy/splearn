@@ -19,7 +19,7 @@ public class ApiControllerAdvice extends ResponseEntityExceptionHandler {
     }
 
     @ExceptionHandler({ DuplicatedEmailException.class, DuplicatedProfileException.class })
-    public ProblemDetail emailExceptionHandler(Exception exception) {
+    public ProblemDetail duplicateExceptionHandler(RuntimeException exception) {
         return getProblemDetail(HttpStatus.CONFLICT, exception);
     }
 
