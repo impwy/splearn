@@ -1,17 +1,21 @@
 package yong.splearn.application.member;
 
-import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.validation.annotation.Validated;
+
+import lombok.RequiredArgsConstructor;
 import yong.splearn.application.member.provided.MemberFinder;
 import yong.splearn.application.member.provided.MemberRegister;
 import yong.splearn.application.member.required.EmailSender;
 import yong.splearn.application.member.required.MemberRepository;
 import yong.splearn.domain.member.DuplicatedEmailException;
+import yong.splearn.domain.member.DuplicatedProfileException;
 import yong.splearn.domain.member.Member;
+import yong.splearn.domain.member.MemberInfoUpdateRequest;
 import yong.splearn.domain.member.MemberRegisterRequest;
 import yong.splearn.domain.member.PasswordEncoder;
+import yong.splearn.domain.member.Profile;
 import yong.splearn.domain.shared.Email;
 
 @Service
@@ -44,6 +48,37 @@ public class MemberModifyService implements MemberRegister {
         member.activate();
 
         return memberRepository.save(member);
+    }
+
+    @Override
+    public Member deactivate(Long memberId) {
+        Member member = memberFinder.find(memberId);
+
+        member.deactivate();
+
+        return memberRepository.save(member);
+    }
+
+    @Override
+    public Member updateInfo(Long memberId, MemberInfoUpdateRequest memberInfoUpdateRequest) {
+        Member member = memberFinder.find(memberId);
+
+        checkDuplicateProfile(member, memberInfoUpdateRequest.profileAddress());
+
+        member.updateInfo(memberInfoUpdateRequest);
+
+        return memberRepository.save(member);
+    }
+
+    private void checkDuplicateProfile(Member member, String profileAddress) {
+        if (profileAddress.isEmpty()) return;
+        Profile currentProfile = member.getDetail().getProfile();
+
+        if (currentProfile != null && currentProfile.address().equals(profileAddress)) return;
+
+        if (memberRepository.findByProfile(new Profile(profileAddress)).isPresent()) {
+            throw new DuplicatedProfileException("이미 존재하는 프로필 주소입니다.");
+        }
     }
 
     private void sendWelcomeEmail(Member member) {

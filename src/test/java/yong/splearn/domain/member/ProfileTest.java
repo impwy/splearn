@@ -11,11 +11,11 @@ class ProfileTest {
         new Profile("yong");
         new Profile("1yong");
         new Profile("123");
+        new Profile("");
     }
 
     @Test
     void profileFail() {
-        assertThatThrownBy(() -> new Profile("")).isInstanceOf(IllegalArgumentException.class);
         assertThatThrownBy(() -> new Profile("aaaaaaaaaaaaaaaaa")).isInstanceOf(IllegalArgumentException.class);
         assertThatThrownBy(() -> new Profile("A")).isInstanceOf(IllegalArgumentException.class);
         assertThatThrownBy(() -> new Profile("한글")).isInstanceOf(IllegalArgumentException.class);
