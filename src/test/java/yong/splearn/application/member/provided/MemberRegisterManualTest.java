@@ -6,6 +6,7 @@ import org.springframework.test.util.ReflectionTestUtils;
 import yong.splearn.application.member.MemberModifyService;
 import yong.splearn.application.member.required.EmailSender;
 import yong.splearn.application.member.required.MemberRepository;
+import yong.splearn.domain.member.Profile;
 import yong.splearn.domain.shared.Email;
 import yong.splearn.domain.member.Member;
 import yong.splearn.domain.member.MemberFixture;
@@ -141,6 +142,11 @@ class MemberRegisterManualTest {
 
         @Override
         public Optional<Member> findById(Long memberId) {
+            return Optional.empty();
+        }
+
+        @Override
+        public Optional<Member> findByProfile(Profile profile) {
             return Optional.empty();
         }
     }
