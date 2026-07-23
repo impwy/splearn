@@ -5,7 +5,6 @@ class MyService {
 
     void run() {
         myService = new MyService();
-        //
-        myService.run();
+        System.out.println(myService);
     }
 }
