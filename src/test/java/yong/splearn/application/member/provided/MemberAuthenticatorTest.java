@@ -1,5 +1,6 @@
 package yong.splearn.application.member.provided;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import org.junit.jupiter.api.Test;
@@ -25,11 +26,13 @@ class MemberAuthenticatorTest {
     @Test
     void login() {
         MemberRegisterRequest registerRequest = MemberFixture.createMemberRegisterRequest();
-        memberRegister.register(registerRequest).activate();
+        Member member = memberRegister.register(registerRequest);
+        member.activate();
 
-        Member member = memberAuthenticator.login(
+        Member loggedInMember = memberAuthenticator.login(
                 new MemberLoginRequest(registerRequest.email(), registerRequest.password()));
 
+        assertThat(loggedInMember).isEqualTo(member);
     }
 
     @Test

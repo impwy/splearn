@@ -5,20 +5,18 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
-import org.springframework.dao.DataIntegrityViolationException;
 
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import yong.splearn.application.instructor.required.InstructorRepository;
 import yong.splearn.application.member.required.MemberRepository;
 import yong.splearn.domain.instructor.Instructor;
+import yong.splearn.domain.instructor.InstructorFixture;
 import yong.splearn.domain.instructor.InstructorStatus;
 import yong.splearn.domain.member.Member;
 import yong.splearn.domain.member.MemberFixture;
 
 @SpringBootTest
-@AutoConfigureMockMvc
 @Transactional
 @RequiredArgsConstructor
 class InstructorApplicationTest {
@@ -31,7 +29,7 @@ class InstructorApplicationTest {
         Member member = MemberFixture.createActiveMember();
         memberRepository.save(member);
 
-        Instructor instructor = instructorApplication.apply(new InstructorApplyRequest(member.getId()));
+        Instructor instructor = instructorApplication.apply(InstructorFixture.createApplyRequest(member));
 
         assertThat(instructor.getId()).isNotNull();
         assertThat(instructor.getStatus()).isEqualTo(InstructorStatus.PENDING);
@@ -44,10 +42,10 @@ class InstructorApplicationTest {
         Member member = MemberFixture.createActiveMember();
         memberRepository.save(member);
 
-        instructorApplication.apply(new InstructorApplyRequest(member.getId()));
+        instructorApplication.apply(InstructorFixture.createApplyRequest(member));
 
-        assertThatThrownBy(() -> instructorApplication.apply(new InstructorApplyRequest(member.getId()))
-                ).isInstanceOf(DataIntegrityViolationException.class);
+        assertThatThrownBy(() -> instructorApplication.apply(InstructorFixture.createApplyRequest(member))
+                ).isInstanceOf(DuplicateInstructorApplicationException.class);
     }
 
     @Test
@@ -68,6 +66,6 @@ class InstructorApplicationTest {
         Member member = MemberFixture.createActiveMember();
         memberRepository.save(member);
 
-        return instructorApplication.apply(new InstructorApplyRequest(member.getId()));
+        return instructorApplication.apply(InstructorFixture.createApplyRequest(member));
     }
 }

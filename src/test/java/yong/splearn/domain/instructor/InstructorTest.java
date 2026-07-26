@@ -28,27 +28,21 @@ class InstructorTest {
 
     @Test
     void approve() {
-        Member member = MemberFixture.createActiveMember();
-        Instructor instructor = Instructor.apply(member);
-
-        instructor.approve();
+        Instructor instructor = InstructorFixture.createActiveInstructor();
 
         assertThat(instructor.status).isEqualTo(InstructorStatus.ACTIVE);
     }
 
     @Test
     void approveFailed() {
-        Member member = MemberFixture.createActiveMember();
-        Instructor instructor = Instructor.apply(member);
-        instructor.approve();
+      Instructor instructor = InstructorFixture.createActiveInstructor();
 
         assertThatThrownBy(() -> instructor.approve()).isInstanceOf(IllegalStateException.class);
     }
 
     @Test
     void reject() {
-        Member member = MemberFixture.createActiveMember();
-        Instructor instructor = Instructor.apply(member);
+        Instructor instructor = InstructorFixture.createInstructor();
 
         instructor.reject();
 
@@ -57,8 +51,7 @@ class InstructorTest {
 
     @Test
     void rejectFailed() {
-        Member member = MemberFixture.createActiveMember();
-        Instructor instructor = Instructor.apply(member);
+        Instructor instructor = InstructorFixture.createInstructor();
         instructor.reject();
 
         assertThatThrownBy(() -> instructor.reject()).isInstanceOf(IllegalStateException.class);
