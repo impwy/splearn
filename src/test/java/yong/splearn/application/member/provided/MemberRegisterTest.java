@@ -11,8 +11,8 @@ import jakarta.persistence.EntityManager;
 import jakarta.transaction.Transactional;
 import jakarta.validation.ConstraintViolationException;
 import yong.splearn.SplearnTestConfiguration;
-import yong.splearn.domain.member.DuplicatedEmailException;
-import yong.splearn.domain.member.DuplicatedProfileException;
+import yong.splearn.domain.member.DuplicateEmailException;
+import yong.splearn.domain.member.DuplicateProfileException;
 import yong.splearn.domain.member.Member;
 import yong.splearn.domain.member.MemberFixture;
 import yong.splearn.domain.member.MemberInfoUpdateRequest;
@@ -36,7 +36,7 @@ record MemberRegisterTest(MemberRegister memberRegister, EntityManager entityMan
         memberRegister.register(MemberFixture.createMemberRegisterRequest());
 
         assertThatThrownBy(() -> memberRegister.register(MemberFixture.createMemberRegisterRequest()))
-                .isInstanceOf(DuplicatedEmailException.class);
+                .isInstanceOf(DuplicateEmailException.class);
     }
 
     @Test
@@ -95,7 +95,7 @@ record MemberRegisterTest(MemberRegister memberRegister, EntityManager entityMan
         // member2는 기존의 member와 같은 프로필 주소를 사용할 수 없다
         assertThatThrownBy(() -> {
             memberRegister.updateInfo(member2.getId(), new MemberInfoUpdateRequest("Yong6", "yong100", "소개"));
-        }).isInstanceOf(DuplicatedProfileException.class);
+        }).isInstanceOf(DuplicateProfileException.class);
 
         // 다른 프로필 주소로는 변경 가능
         memberRegister.updateInfo(member2.getId(), new MemberInfoUpdateRequest("Yong6", "yong101", "소개"));
@@ -106,7 +106,7 @@ record MemberRegisterTest(MemberRegister memberRegister, EntityManager entityMan
         // 프로필 주소 중복 허용하지 않음
         assertThatThrownBy(() -> {
             memberRegister.updateInfo(member.getId(), new MemberInfoUpdateRequest("Yong6", "yong101", "소개"));
-        }).isInstanceOf(DuplicatedProfileException.class);
+        }).isInstanceOf(DuplicateProfileException.class);
 
         // 프로필 주소를 제거하는 것 가능
         memberRegister.updateInfo(member.getId(), new MemberInfoUpdateRequest("Yong6", "", "소개"));

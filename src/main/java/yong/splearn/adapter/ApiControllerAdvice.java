@@ -8,8 +8,8 @@ import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 
-import yong.splearn.domain.member.DuplicatedEmailException;
-import yong.splearn.domain.member.DuplicatedProfileException;
+import yong.splearn.domain.member.DuplicateEmailException;
+import yong.splearn.domain.member.DuplicateProfileException;
 
 @ControllerAdvice
 public class ApiControllerAdvice extends ResponseEntityExceptionHandler {
@@ -18,7 +18,7 @@ public class ApiControllerAdvice extends ResponseEntityExceptionHandler {
         return getProblemDetail(HttpStatus.INTERNAL_SERVER_ERROR, exception);
     }
 
-    @ExceptionHandler({ DuplicatedEmailException.class, DuplicatedProfileException.class })
+    @ExceptionHandler({ DuplicateEmailException.class, DuplicateProfileException.class })
     public ProblemDetail duplicateExceptionHandler(RuntimeException exception) {
         return getProblemDetail(HttpStatus.CONFLICT, exception);
     }

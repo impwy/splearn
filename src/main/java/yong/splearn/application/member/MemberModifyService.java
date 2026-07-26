@@ -9,8 +9,8 @@ import yong.splearn.application.member.provided.MemberFinder;
 import yong.splearn.application.member.provided.MemberRegister;
 import yong.splearn.application.member.required.EmailSender;
 import yong.splearn.application.member.required.MemberRepository;
-import yong.splearn.domain.member.DuplicatedEmailException;
-import yong.splearn.domain.member.DuplicatedProfileException;
+import yong.splearn.domain.member.DuplicateEmailException;
+import yong.splearn.domain.member.DuplicateProfileException;
 import yong.splearn.domain.member.Member;
 import yong.splearn.domain.member.MemberInfoUpdateRequest;
 import yong.splearn.application.member.provided.MemberRegisterRequest;
@@ -77,7 +77,7 @@ public class MemberModifyService implements MemberRegister {
         if (currentProfile != null && currentProfile.address().equals(profileAddress)) return;
 
         if (memberRepository.findByProfile(new Profile(profileAddress)).isPresent()) {
-            throw new DuplicatedProfileException("이미 존재하는 프로필 주소입니다.");
+            throw new DuplicateProfileException("이미 존재하는 프로필 주소입니다.");
         }
     }
 
@@ -87,7 +87,7 @@ public class MemberModifyService implements MemberRegister {
 
     private void checkDuplicateEmail(MemberRegisterRequest registerRequest) {
         if (memberRepository.findByEmail(new Email(registerRequest.email())).isPresent()) {
-            throw new DuplicatedEmailException("이미 사용중인 이메일입니다: " + registerRequest.email());
+            throw new DuplicateEmailException("이미 사용중인 이메일입니다: " + registerRequest.email());
         }
     }
 }
