@@ -3,7 +3,6 @@ package yong.splearn.application.member.provided;
 import jakarta.validation.Valid;
 import yong.splearn.domain.member.Member;
 import yong.splearn.domain.member.MemberInfoUpdateRequest;
-import yong.splearn.domain.member.MemberRegisterRequest;
 
 /**
  * 회원의 등록과 관련된 기능을 제공한다.

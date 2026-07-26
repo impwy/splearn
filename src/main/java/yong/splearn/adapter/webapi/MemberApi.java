@@ -12,7 +12,7 @@ import yong.splearn.adapter.webapi.dto.MemberRegisterResponse;
 import yong.splearn.application.member.provided.MemberRegister;
 import yong.splearn.domain.member.Member;
 import yong.splearn.domain.member.MemberInfoUpdateRequest;
-import yong.splearn.domain.member.MemberRegisterRequest;
+import yong.splearn.application.member.provided.MemberRegisterRequest;
 
 @RestController
 @RequiredArgsConstructor

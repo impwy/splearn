@@ -31,12 +31,12 @@ public class Member extends AbstractEntity {
 
     private MemberDetail detail;
 
-    public static Member register(MemberRegisterRequest registerRequest, PasswordEncoder passwordEncoder) {
+    public static Member register(MemberRegisterInfo registerInfo, PasswordEncoder passwordEncoder) {
         Member member = new Member();
 
-        member.email = new Email(registerRequest.email());
-        member.nickname = requireNonNull(registerRequest.nickname());
-        member.passwordHash = requireNonNull(passwordEncoder.encode(registerRequest.password()));
+        member.email = new Email(registerInfo.email());
+        member.nickname = requireNonNull(registerInfo.nickname());
+        member.passwordHash = requireNonNull(passwordEncoder.encode(registerInfo.password()));
 
         member.status = MemberStatus.PENDING;
 
