@@ -12,6 +12,7 @@ import org.springframework.dao.DataIntegrityViolationException;
 import jakarta.persistence.EntityManager;
 import lombok.RequiredArgsConstructor;
 import yong.splearn.domain.member.Member;
+import yong.splearn.domain.member.MemberRegisterInfo;
 import yong.splearn.domain.member.MemberStatus;
 
 @DataJpaTest
@@ -40,10 +41,11 @@ class MemberRepositoryTest {
 
     @Test
     void duplicateEmailFail() {
-        Member member = Member.register(createMemberRegisterRequest().toInfo(), createPasswordEncoder());
+        MemberRegisterInfo registerInfo = createMemberRegisterRequest().toInfo();
+        Member member = Member.register(registerInfo, createPasswordEncoder());
         memberRepository.save(member);
 
-        Member member2 = Member.register(createMemberRegisterRequest().toInfo(), createPasswordEncoder());
+        Member member2 = Member.register(registerInfo, createPasswordEncoder());
         assertThatThrownBy(() -> memberRepository.save(member2))
                 .isInstanceOf(DataIntegrityViolationException.class);
     }
