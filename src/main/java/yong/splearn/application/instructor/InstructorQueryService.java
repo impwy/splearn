@@ -2,16 +2,13 @@ package yong.splearn.application.instructor;
 
 import java.util.Optional;
 
-import org.springframework.stereotype.Service;
-
-import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import yong.splearn.application.instructor.provided.InstructorFinder;
 import yong.splearn.application.instructor.required.InstructorRepository;
 import yong.splearn.domain.instructor.Instructor;
+import yong.splearn.support.stereotype.ApplicationService;
 
-@Service
-@Transactional
+@ApplicationService
 @RequiredArgsConstructor
 public class InstructorQueryService implements InstructorFinder {
     private final InstructorRepository instructorRepository;

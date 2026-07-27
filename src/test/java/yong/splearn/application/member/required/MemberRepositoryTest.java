@@ -1,26 +1,24 @@
 package yong.splearn.application.member.required;
 
-import jakarta.persistence.EntityManager;
-import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
-import org.springframework.dao.DataIntegrityViolationException;
-import yong.splearn.domain.member.Member;
-import yong.splearn.domain.member.MemberStatus;
-
-import static org.assertj.core.api.Assertions.*;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static yong.splearn.domain.member.MemberFixture.createMemberRegisterRequest;
 import static yong.splearn.domain.member.MemberFixture.createPasswordEncoder;
 
-@DataJpaTest
-class MemberRepositoryTest {
-    @Autowired
-    MemberRepository memberRepository;
+import org.junit.jupiter.api.Test;
+import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
+import org.springframework.dao.DataIntegrityViolationException;
 
-    @Autowired
-    EntityManager entityManager;
+import jakarta.persistence.EntityManager;
+import lombok.RequiredArgsConstructor;
+import yong.splearn.domain.member.Member;
+import yong.splearn.domain.member.MemberStatus;
+
+@DataJpaTest
+@RequiredArgsConstructor
+class MemberRepositoryTest {
+    final MemberRepository memberRepository;
+    final EntityManager entityManager;
 
     @Test
     void createMember() {

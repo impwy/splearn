@@ -1,9 +1,5 @@
 package yong.splearn.application.member;
 
-import org.springframework.stereotype.Service;
-import org.springframework.validation.annotation.Validated;
-
-import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import yong.splearn.application.member.provided.LoginFailedException;
 import yong.splearn.application.member.provided.MemberAuthenticator;
@@ -12,10 +8,9 @@ import yong.splearn.application.member.required.MemberRepository;
 import yong.splearn.domain.member.Member;
 import yong.splearn.domain.member.PasswordEncoder;
 import yong.splearn.domain.shared.Email;
+import yong.splearn.support.stereotype.ValidatedApplicationService;
 
-@Service
-@Transactional
-@Validated
+@ValidatedApplicationService
 @RequiredArgsConstructor
 public class MemberAuthenticationService implements MemberAuthenticator {
     private final MemberRepository memberRepository;

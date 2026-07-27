@@ -3,17 +3,15 @@ package yong.splearn.application.instructor.provided;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import org.junit.jupiter.api.Test;
-import org.springframework.boot.test.context.SpringBootTest;
 
-import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import yong.splearn.application.member.provided.MemberRegister;
 import yong.splearn.domain.instructor.Instructor;
 import yong.splearn.domain.member.Member;
 import yong.splearn.domain.member.MemberFixture;
+import yong.support.stereotype.ApplicationServiceTest;
 
-@SpringBootTest
-@Transactional
+@ApplicationServiceTest
 @RequiredArgsConstructor
 class InstructorFinderTest {
     final InstructorFinder instructorFinder;

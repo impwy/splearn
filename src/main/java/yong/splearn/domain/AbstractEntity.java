@@ -1,5 +1,9 @@
 package yong.splearn.domain;
 
+import java.util.Objects;
+
+import org.hibernate.proxy.HibernateProxy;
+
 import jakarta.annotation.Nullable;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -7,9 +11,6 @@ import jakarta.persistence.Id;
 import jakarta.persistence.MappedSuperclass;
 import lombok.Getter;
 import lombok.ToString;
-import org.hibernate.proxy.HibernateProxy;
-
-import java.util.Objects;
 
 @MappedSuperclass
 @ToString

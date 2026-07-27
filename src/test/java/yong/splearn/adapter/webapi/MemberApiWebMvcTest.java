@@ -15,9 +15,9 @@ import org.springframework.test.web.servlet.assertj.MockMvcTester;
 import lombok.RequiredArgsConstructor;
 import tools.jackson.databind.ObjectMapper;
 import yong.splearn.application.member.provided.MemberRegister;
+import yong.splearn.application.member.provided.MemberRegisterRequest;
 import yong.splearn.domain.member.Member;
 import yong.splearn.domain.member.MemberFixture;
-import yong.splearn.application.member.provided.MemberRegisterRequest;
 
 @WebMvcTest(MemberApi.class)
 @RequiredArgsConstructor

@@ -10,10 +10,12 @@ import lombok.RequiredArgsConstructor;
 import yong.splearn.adapter.webapi.dto.MemberInfoUpdateResponse;
 import yong.splearn.adapter.webapi.dto.MemberRegisterResponse;
 import yong.splearn.application.member.provided.MemberRegister;
+import yong.splearn.application.member.provided.MemberRegisterRequest;
 import yong.splearn.domain.member.Member;
 import yong.splearn.domain.member.MemberInfoUpdateRequest;
-import yong.splearn.application.member.provided.MemberRegisterRequest;
+import yong.splearn.support.stereotype.WebApiAdapter;
 
+@WebApiAdapter
 @RestController
 @RequiredArgsConstructor
 public class MemberApi {

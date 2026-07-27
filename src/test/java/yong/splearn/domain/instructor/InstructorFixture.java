@@ -1,6 +1,5 @@
 package yong.splearn.domain.instructor;
 
-import jakarta.validation.Valid;
 import yong.splearn.application.instructor.provided.InstructorApplyRequest;
 import yong.splearn.domain.member.Member;
 import yong.splearn.domain.member.MemberFixture;

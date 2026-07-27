@@ -4,9 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import org.junit.jupiter.api.Test;
-import org.springframework.boot.test.context.SpringBootTest;
 
-import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import yong.splearn.application.instructor.required.InstructorRepository;
 import yong.splearn.application.member.required.MemberRepository;
@@ -15,9 +13,9 @@ import yong.splearn.domain.instructor.InstructorFixture;
 import yong.splearn.domain.instructor.InstructorStatus;
 import yong.splearn.domain.member.Member;
 import yong.splearn.domain.member.MemberFixture;
+import yong.support.stereotype.ApplicationServiceTest;
 
-@SpringBootTest
-@Transactional
+@ApplicationServiceTest
 @RequiredArgsConstructor
 class InstructorApplicationTest {
     final InstructorApplication instructorApplication;
