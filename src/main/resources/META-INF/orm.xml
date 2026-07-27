@@ -73,6 +73,12 @@
     </entity>
 
     <entity class="yong.splearn.domain.course.Course">
+        <table>
+            <unique-constraint name="UK_INSTRUCTOR_TITLE">
+                <column-name>instructor_id</column-name>
+                <column-name>title</column-name>
+            </unique-constraint>
+        </table>
         <attributes>
             <basic name="title">
                 <column name="title" nullable="false" length="100"/>
