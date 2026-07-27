@@ -3,13 +3,10 @@ package yong.splearn.domain.course;
 import static java.util.Objects.requireNonNull;
 import static org.springframework.util.Assert.state;
 
+import org.springframework.util.StringUtils;
+
 import jakarta.annotation.Nullable;
-import jakarta.persistence.CascadeType;
-import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
-import jakarta.persistence.EnumType;
-import jakarta.persistence.Enumerated;
-import jakarta.persistence.FetchType;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToOne;
 import lombok.AccessLevel;
@@ -24,17 +21,14 @@ import yong.splearn.domain.instructor.Instructor;
 @ToString(callSuper = true, exclude = { "instructor", "detail" })
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class Course extends AbstractEntity {
-    @ManyToOne(optional = false, fetch = FetchType.LAZY)
+    @ManyToOne
     private Instructor instructor;
 
-    @Column(nullable = false, length = 100)
     private String title;
 
-    @Enumerated(EnumType.STRING)
-    @Column(nullable = false, length = 20)
     private CourseStatus status;
 
-    @OneToOne(optional = false, cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    @OneToOne
     private CourseDetail detail;
 
     public Course(Instructor instructor, String title, @Nullable String description) {
@@ -49,6 +43,7 @@ public class Course extends AbstractEntity {
 
     public void submitForReview() {
         state(status == CourseStatus.DRAFT, "DRAFT 상태가 아닙니다");
+        state(StringUtils.hasText(detail.getDescription()), "강의 소개가 등록되지 않았습니다");
 
         this.status = CourseStatus.IN_REVIEW;
     }
@@ -73,5 +68,10 @@ public class Course extends AbstractEntity {
 
     public void ensurePublished() {
         state(status == CourseStatus.PUBLISHED, "PUBLISHED 상태가 아닙니다");
+    }
+
+    public void updateInfo(CourseUpdateInfo updateInfo) {
+        this.title = requireNonNull(updateInfo.title());
+        this.detail.updateInfo(updateInfo );
     }
 }

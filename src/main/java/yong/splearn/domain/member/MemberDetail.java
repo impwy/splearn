@@ -5,12 +5,14 @@ import java.util.Objects;
 
 import org.springframework.util.Assert;
 
+import jakarta.persistence.Entity;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.ToString;
 import yong.splearn.domain.AbstractEntity;
 
+@Entity
 @Getter
 @ToString(callSuper = true)
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
