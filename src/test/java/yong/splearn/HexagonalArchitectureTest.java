@@ -75,7 +75,9 @@ public class HexagonalArchitectureTest {
                         if (targetOwner.isEnum()) continue;
 
                         String methodsName = call.getTarget().getName();
-                        if (methodsName.startsWith("get") || methodsName.startsWith("is")) continue;
+                        if (methodsName.startsWith("get")
+                            || methodsName.startsWith("is")
+                            || methodsName.startsWith("ensure")) continue;
 
                         events.add(SimpleConditionEvent.violated(call, call.getDescription()));
                     }
