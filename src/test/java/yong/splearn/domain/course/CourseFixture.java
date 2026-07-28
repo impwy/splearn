@@ -56,4 +56,13 @@ public class CourseFixture {
                                   gen -> gen.string().maxLength(500).nullable())
                         .create();
     }
+
+    public static Course createPublishCourse() {
+        Course course = createCourse();
+        course.updateInfo(createCourseInfoUpdateRequest(course.getTitle()).toInfo());
+        course.submitForReview();
+        course.publish();
+
+        return course;
+    }
 }

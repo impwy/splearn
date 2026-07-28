@@ -18,7 +18,7 @@ import yong.splearn.domain.instructor.Instructor;
 
 @Entity
 @Getter
-@ToString(callSuper = true, exclude = { "instructor", "detail" })
+@ToString(callSuper = true, exclude = "instructor")
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class Course extends AbstractEntity {
     @ManyToOne
@@ -72,6 +72,6 @@ public class Course extends AbstractEntity {
 
     public void updateInfo(CourseUpdateInfo updateInfo) {
         this.title = requireNonNull(updateInfo.title());
-        this.detail.updateInfo(updateInfo );
+        this.detail.updateInfo(updateInfo);
     }
 }
