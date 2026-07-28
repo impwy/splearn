@@ -3,10 +3,13 @@ package yong.splearn.support.test;
 import org.springframework.beans.factory.annotation.Autowired;
 
 import yong.splearn.application.course.provided.CourseCreator;
+import yong.splearn.application.enrollment.provided.EnrollRequest;
+import yong.splearn.application.enrollment.provided.Enroller;
 import yong.splearn.application.instructor.provided.InstructorApplication;
 import yong.splearn.application.member.provided.MemberRegister;
 import yong.splearn.domain.course.Course;
 import yong.splearn.domain.course.CourseFixture;
+import yong.splearn.domain.enrollment.Enrollment;
 import yong.splearn.domain.instructor.Instructor;
 import yong.splearn.domain.instructor.InstructorFixture;
 import yong.splearn.domain.member.Member;
@@ -24,12 +27,16 @@ public class BaseApplicationServiceTest {
     @Autowired
     CourseCreator courseCreator;
 
+    @Autowired
+    Enroller enroller;
+
     protected Member member;
     protected Instructor instructor;
     protected Course course;
+    protected Enrollment enrollment;
 
     protected Instructor prepareInstructor() {
-        prepareMember();
+        prepareActiveMember();
 
         this.instructor = instructorApplication.apply(InstructorFixture.createApplyRequest(member));
         this.instructor.approve();
@@ -37,7 +44,7 @@ public class BaseApplicationServiceTest {
         return this.instructor;
     }
 
-    protected Member prepareMember() {
+    protected Member prepareActiveMember() {
         this.member = memberRegister.register(MemberFixture.createMemberRegisterRequest());
         this.member.activate();
 
@@ -51,5 +58,23 @@ public class BaseApplicationServiceTest {
         this.course.updateInfo(CourseFixture.createCourseInfoUpdateRequest(null, null).toInfo());
 
         return this.course;
+    }
+
+    protected Course preparePublishedCourse() {
+        prepareCourse();
+
+        this.course.submitForReview();
+        this.course.publish();
+
+        return this.course;
+    }
+
+    protected Enrollment prepareEnrollment() {
+        Member member = prepareActiveMember();
+        Course course = preparePublishedCourse();
+
+        this.enrollment = enroller.enroll(new EnrollRequest(member.getId(), course.getId()));
+
+        return this.enrollment;
     }
 }

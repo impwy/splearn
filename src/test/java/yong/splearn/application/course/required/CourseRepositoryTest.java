@@ -12,33 +12,20 @@ import org.junit.jupiter.api.Test;
 import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
 import org.springframework.dao.DataIntegrityViolationException;
 
-import jakarta.persistence.EntityManager;
 import lombok.RequiredArgsConstructor;
-import yong.splearn.application.instructor.required.InstructorRepository;
-import yong.splearn.application.member.required.MemberRepository;
 import yong.splearn.domain.course.Course;
 import yong.splearn.domain.course.CourseFixture;
-import yong.splearn.domain.instructor.Instructor;
-import yong.splearn.domain.instructor.InstructorFixture;
-import yong.splearn.domain.member.Member;
-import yong.splearn.domain.member.MemberFixture;
+import yong.splearn.support.test.BaseRepositoryTest;
 
 @DataJpaTest
 @RequiredArgsConstructor
-class CourseRepositoryTest {
+class CourseRepositoryTest extends BaseRepositoryTest {
     final CourseRepository courseRepository;
-    final EntityManager entityManager;
-    final MemberRepository memberRepository;
-    final InstructorRepository instructorRepository;
-
-    Member member;
-    Instructor instructor;
-
+    
     @BeforeEach
     void setUp() {
-        member = memberRepository.save(MemberFixture.createActiveMember());
-        instructor = instructorRepository.save(InstructorFixture.createActiveInstructor(member));
-
+        member = prepareActiveMember();
+        instructor = prepareActiveInstructor(member);
     }
 
     @Test
@@ -58,10 +45,10 @@ class CourseRepositoryTest {
 
     @Test
     void findByTitleContaining() {
-        List<Long> ids = Stream.of(CourseFixture.createCourse(instructor, "Hello Spring"),
-                                   CourseFixture.createCourse(instructor, "Clean Spring 2"),
-                                   CourseFixture.createCourse(instructor, "Spring"))
-                               .map(course -> courseRepository.save(course).getId()).toList();
+        List<Long> ids = Stream.of(prepareCourse(instructor, "Hello Spring"),
+                                   prepareCourse(instructor, "Clean Spring 2"),
+                                   prepareCourse(instructor, "Spring"))
+                               .map(Course::getId).toList();
 
         assertThat(courseRepository.findByTitleContaining("Spring").stream().map(Course::getId))
                 .isEqualTo(List.of(ids.get(0), ids.get(1), ids.get(2)));
@@ -75,13 +62,13 @@ class CourseRepositoryTest {
 
     @Test
     void findByInstructor() {
-        var member2 = memberRepository.save(MemberFixture.createActiveMember());
-        var instructor2 = instructorRepository.save(InstructorFixture.createActiveInstructor(member2));
+        var instructor1 = prepareActiveInstructor();
+        var instructor2 = prepareActiveInstructor();
 
-        Course course = courseRepository.save(CourseFixture.createCourse(instructor, "Title"));
-        Course course2 = courseRepository.save(CourseFixture.createCourse(instructor2, "Title2"));
+        Course course = prepareCourse(instructor1, null);
+        Course course2 = prepareCourse(instructor2, null);
 
-        List<Course> courses = courseRepository.findByInstructorId(instructor.getId());
+        List<Course> courses = courseRepository.findByInstructorId(instructor1.getId());
         assertThat(courses).singleElement().isEqualTo(course);
 
         List<Course> courses2 = courseRepository.findByInstructorId(instructor2.getId());
@@ -93,7 +80,7 @@ class CourseRepositoryTest {
 
     @Test
     void uniqueTitleAndInstructor() {
-        courseRepository.save(CourseFixture.createCourse(instructor, "Title"));
+        prepareCourse(instructor, "Title");
 
         assertThatThrownBy(() -> courseRepository.save(CourseFixture.createCourse(instructor, "Title")))
                 .isInstanceOf(DataIntegrityViolationException.class);
