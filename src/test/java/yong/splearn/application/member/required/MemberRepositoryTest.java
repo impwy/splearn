@@ -1,26 +1,25 @@
 package yong.splearn.application.member.required;
 
-import jakarta.persistence.EntityManager;
-import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
-import org.springframework.dao.DataIntegrityViolationException;
-import yong.splearn.domain.member.Member;
-import yong.splearn.domain.member.MemberStatus;
-
-import static org.assertj.core.api.Assertions.*;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static yong.splearn.domain.member.MemberFixture.createMemberRegisterRequest;
 import static yong.splearn.domain.member.MemberFixture.createPasswordEncoder;
 
-@DataJpaTest
-class MemberRepositoryTest {
-    @Autowired
-    MemberRepository memberRepository;
+import org.junit.jupiter.api.Test;
+import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
+import org.springframework.dao.DataIntegrityViolationException;
 
-    @Autowired
-    EntityManager entityManager;
+import jakarta.persistence.EntityManager;
+import lombok.RequiredArgsConstructor;
+import yong.splearn.domain.member.Member;
+import yong.splearn.domain.member.MemberRegisterInfo;
+import yong.splearn.domain.member.MemberStatus;
+
+@DataJpaTest
+@RequiredArgsConstructor
+class MemberRepositoryTest {
+    final MemberRepository memberRepository;
+    final EntityManager entityManager;
 
     @Test
     void createMember() {
@@ -42,10 +41,11 @@ class MemberRepositoryTest {
 
     @Test
     void duplicateEmailFail() {
-        Member member = Member.register(createMemberRegisterRequest().toInfo(), createPasswordEncoder());
+        MemberRegisterInfo registerInfo = createMemberRegisterRequest().toInfo();
+        Member member = Member.register(registerInfo, createPasswordEncoder());
         memberRepository.save(member);
 
-        Member member2 = Member.register(createMemberRegisterRequest().toInfo(), createPasswordEncoder());
+        Member member2 = Member.register(registerInfo, createPasswordEncoder());
         assertThatThrownBy(() -> memberRepository.save(member2))
                 .isInstanceOf(DataIntegrityViolationException.class);
     }

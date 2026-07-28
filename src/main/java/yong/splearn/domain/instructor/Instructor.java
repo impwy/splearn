@@ -5,11 +5,7 @@ import static yong.splearn.domain.instructor.InstructorStatus.ACTIVE;
 import static yong.splearn.domain.instructor.InstructorStatus.PENDING;
 import static yong.splearn.domain.instructor.InstructorStatus.REJECTED;
 
-import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
-import jakarta.persistence.EnumType;
-import jakarta.persistence.Enumerated;
-import jakarta.persistence.FetchType;
 import jakarta.persistence.OneToOne;
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -23,11 +19,9 @@ import yong.splearn.domain.member.Member;
 @ToString(callSuper = true, exclude = "member")
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class Instructor extends AbstractEntity {
-    @OneToOne(fetch = FetchType.LAZY)
+    @OneToOne
     Member member;
 
-    @Enumerated(EnumType.STRING)
-    @Column(length = 20)
     InstructorStatus status;
 
     public static Instructor apply(Member member) {

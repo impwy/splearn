@@ -62,6 +62,48 @@
         </attributes>
     </entity>
 
+    <entity class="yong.splearn.domain.instructor.Instructor">
+        <attributes>
+            <basic name="status">
+                <column name="status" length="20"/>
+                <enumerated>STRING</enumerated>
+            </basic>
+            <one-to-one name="member" fetch="LAZY"/>
+        </attributes>
+    </entity>
+
+    <entity class="yong.splearn.domain.course.Course">
+        <table>
+            <unique-constraint name="UK_INSTRUCTOR_TITLE">
+                <column-name>instructor_id</column-name>
+                <column-name>title</column-name>
+            </unique-constraint>
+        </table>
+        <attributes>
+            <basic name="title">
+                <column name="title" nullable="false" length="100"/>
+            </basic>
+            <basic name="status">
+                <column name="status" nullable="false" length="20"/>
+                <enumerated>STRING</enumerated>
+            </basic>
+            <many-to-one name="instructor" fetch="LAZY" optional="false"/>
+            <one-to-one name="detail" fetch="LAZY" optional="false">
+                <cascade>
+                    <cascade-all/>
+                </cascade>
+            </one-to-one>
+        </attributes>
+    </entity>
+
+    <entity class="yong.splearn.domain.course.CourseDetail" access="FIELD">
+        <attributes>
+            <basic name="description">
+                <column name="description" length="500"/>
+            </basic>
+        </attributes>
+    </entity>
+
     <embeddable class="yong.splearn.domain.member.Profile" access="FIELD">
         <attributes>
             <basic name="address">

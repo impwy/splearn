@@ -8,29 +8,25 @@ import static yong.splearn.adapter.AssertThatUtils.notNull;
 import java.io.UnsupportedEncodingException;
 
 import org.junit.jupiter.api.Test;
-import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.assertj.MockMvcTester;
 import org.springframework.test.web.servlet.assertj.MvcTestResult;
 
-import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import tools.jackson.databind.ObjectMapper;
 import yong.splearn.adapter.webapi.dto.MemberInfoUpdateResponse;
 import yong.splearn.adapter.webapi.dto.MemberRegisterResponse;
 import yong.splearn.application.member.provided.MemberRegister;
+import yong.splearn.application.member.provided.MemberRegisterRequest;
 import yong.splearn.application.member.required.MemberRepository;
 import yong.splearn.domain.member.Member;
 import yong.splearn.domain.member.MemberFixture;
 import yong.splearn.domain.member.MemberInfoUpdateRequest;
-import yong.splearn.application.member.provided.MemberRegisterRequest;
 import yong.splearn.domain.member.MemberStatus;
+import yong.splearn.support.stereotype.WebApiAdapterTest;
 
-@SpringBootTest
-@AutoConfigureMockMvc
-@Transactional
+@WebApiAdapterTest
 @RequiredArgsConstructor
 class MemberApiTest {
     final MockMvcTester mvcTester;
@@ -63,9 +59,9 @@ class MemberApiTest {
 
     @Test
     void duplicateEmail() {
-        memberRegister.register(MemberFixture.createMemberRegisterRequest());
-
         MemberRegisterRequest request = MemberFixture.createMemberRegisterRequest();
+        memberRegister.register(request);
+
         String requestJson = objectMapper.writeValueAsString(request);
 
         MvcTestResult result = mvcTester.post().uri("/api/members").contentType(MediaType.APPLICATION_JSON)

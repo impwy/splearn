@@ -1,26 +1,21 @@
 package yong.splearn.application.member;
 
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
-import org.springframework.validation.annotation.Validated;
-
 import lombok.RequiredArgsConstructor;
 import yong.splearn.application.member.provided.MemberFinder;
 import yong.splearn.application.member.provided.MemberRegister;
+import yong.splearn.application.member.provided.MemberRegisterRequest;
 import yong.splearn.application.member.required.EmailSender;
 import yong.splearn.application.member.required.MemberRepository;
 import yong.splearn.domain.member.DuplicateEmailException;
 import yong.splearn.domain.member.DuplicateProfileException;
 import yong.splearn.domain.member.Member;
 import yong.splearn.domain.member.MemberInfoUpdateRequest;
-import yong.splearn.application.member.provided.MemberRegisterRequest;
 import yong.splearn.domain.member.PasswordEncoder;
 import yong.splearn.domain.member.Profile;
 import yong.splearn.domain.shared.Email;
+import yong.splearn.support.stereotype.ValidatedApplicationService;
 
-@Service
-@Transactional
-@Validated
+@ValidatedApplicationService
 @RequiredArgsConstructor
 public class MemberModifyService implements MemberRegister {
     private final MemberFinder memberFinder;

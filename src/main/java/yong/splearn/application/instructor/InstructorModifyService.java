@@ -1,9 +1,5 @@
 package yong.splearn.application.instructor;
 
-import org.springframework.stereotype.Service;
-import org.springframework.validation.annotation.Validated;
-
-import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import yong.splearn.application.instructor.provided.DuplicateInstructorApplicationException;
 import yong.splearn.application.instructor.provided.InstructorApplication;
@@ -13,10 +9,9 @@ import yong.splearn.application.instructor.required.InstructorRepository;
 import yong.splearn.application.member.provided.MemberFinder;
 import yong.splearn.domain.instructor.Instructor;
 import yong.splearn.domain.member.Member;
+import yong.splearn.support.stereotype.ValidatedApplicationService;
 
-@Service
-@Transactional
-@Validated
+@ValidatedApplicationService
 @RequiredArgsConstructor
 public class InstructorModifyService implements InstructorApplication {
     private final InstructorRepository instructorRepository;

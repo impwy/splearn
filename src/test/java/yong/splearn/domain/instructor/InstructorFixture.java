@@ -1,6 +1,5 @@
 package yong.splearn.domain.instructor;
 
-import jakarta.validation.Valid;
 import yong.splearn.application.instructor.provided.InstructorApplyRequest;
 import yong.splearn.domain.member.Member;
 import yong.splearn.domain.member.MemberFixture;
@@ -22,5 +21,13 @@ public class InstructorFixture {
 
     public static InstructorApplyRequest createApplyRequest(Member member) {
         return new InstructorApplyRequest(member.getId());
+    }
+
+    public static Instructor createActiveInstructor(Member member) {
+        Instructor instructor = createInstructor(member);
+
+        instructor.approve();
+
+        return instructor;
     }
 }

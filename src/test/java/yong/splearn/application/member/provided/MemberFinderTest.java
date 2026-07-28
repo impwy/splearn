@@ -1,20 +1,16 @@
 package yong.splearn.application.member.provided;
 
-import jakarta.persistence.EntityManager;
-import jakarta.transaction.Transactional;
-import org.junit.jupiter.api.Test;
-import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.context.annotation.Import;
-import yong.splearn.SplearnTestConfiguration;
-import yong.splearn.domain.member.Member;
-import yong.splearn.domain.member.MemberFixture;
-
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-@SpringBootTest
-@Transactional
-@Import(SplearnTestConfiguration.class)
+import org.junit.jupiter.api.Test;
+
+import jakarta.persistence.EntityManager;
+import yong.splearn.domain.member.Member;
+import yong.splearn.domain.member.MemberFixture;
+import yong.splearn.support.stereotype.ApplicationServiceTest;
+
+@ApplicationServiceTest
 record MemberFinderTest(MemberFinder memberFinder, MemberRegister memberRegister, EntityManager entityManager) {
     @Test
     void find() {

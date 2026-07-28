@@ -1,23 +1,24 @@
 package yong.splearn.application.member.provided;
 
-import org.junit.jupiter.api.Test;
-import org.mockito.Mockito;
-import org.springframework.test.util.ReflectionTestUtils;
-import yong.splearn.application.member.MemberModifyService;
-import yong.splearn.application.member.required.EmailSender;
-import yong.splearn.application.member.required.MemberRepository;
-import yong.splearn.domain.member.Profile;
-import yong.splearn.domain.shared.Email;
-import yong.splearn.domain.member.Member;
-import yong.splearn.domain.member.MemberFixture;
-import yong.splearn.domain.member.MemberStatus;
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.ArgumentMatchers.any;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.mockito.ArgumentMatchers.any;
+import org.junit.jupiter.api.Test;
+import org.mockito.Mockito;
+import org.springframework.test.util.ReflectionTestUtils;
+
+import yong.splearn.application.member.MemberModifyService;
+import yong.splearn.application.member.required.EmailSender;
+import yong.splearn.application.member.required.MemberRepository;
+import yong.splearn.domain.member.Member;
+import yong.splearn.domain.member.MemberFixture;
+import yong.splearn.domain.member.MemberStatus;
+import yong.splearn.domain.member.Profile;
+import yong.splearn.domain.shared.Email;
 
 class MemberRegisterManualTest {
     @Test

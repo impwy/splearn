@@ -11,12 +11,13 @@ import org.junit.jupiter.api.Test;
 class MemberTest {
     Member member;
     PasswordEncoder passwordEncoder;
+    MemberRegisterInfo registerRequest;
 
     @BeforeEach
     void setUp() {
         this.passwordEncoder = createPasswordEncoder();
-
-        member = Member.register(createMemberRegisterRequest().toInfo(), passwordEncoder);
+        registerRequest = createMemberRegisterRequest().toInfo();
+        member = Member.register(registerRequest, passwordEncoder);
     }
 
     @Test
@@ -69,9 +70,8 @@ class MemberTest {
 
     @Test
     void verifyPassword() {
-        assertThat(member.verifyPassword("verylongsecret", passwordEncoder)).isTrue();
-
-        assertThat(member.verifyPassword("verylongsecret2", passwordEncoder)).isFalse();
+        assertThat(member.verifyPassword(registerRequest.password(), passwordEncoder)).isTrue();
+        assertThat(member.verifyPassword("hello", passwordEncoder)).isFalse();
     }
 
     @Test

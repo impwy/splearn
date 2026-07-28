@@ -1,17 +1,18 @@
 package yong.splearn.domain.member;
 
-import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Size;
+import java.time.LocalDateTime;
+import java.util.Objects;
+
+import org.springframework.util.Assert;
+
+import jakarta.persistence.Entity;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.ToString;
-import org.springframework.util.Assert;
 import yong.splearn.domain.AbstractEntity;
 
-import java.time.LocalDateTime;
-import java.util.Objects;
-
+@Entity
 @Getter
 @ToString(callSuper = true)
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
