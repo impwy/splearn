@@ -48,7 +48,7 @@ public class BaseApplicationServiceTest {
         prepareInstructor();
 
         this.course = courseCreator.create(CourseFixture.createCourseCreateRequest(instructor.getId(), null));
-        this.course.updateInfo(CourseFixture.createCourseInfoUpdateRequest(null).toInfo());
+        this.course.updateInfo(CourseFixture.createCourseInfoUpdateRequest(null, null).toInfo());
 
         return this.course;
     }

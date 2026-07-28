@@ -52,12 +52,13 @@ class CourseValidatorTest extends BaseApplicationServiceTest {
         Course course2 = courseRepository.save(CourseFixture.createCourse(instructor2, "Clean Spring"));
 
         courseValidator.validateForUpdate(course1_1,
-                                          CourseFixture.createCourseInfoUpdateRequest(course1_1.getTitle()));
+                                          CourseFixture.createCourseInfoUpdateRequest(course1_1.getTitle(),
+                                                                                      null));
 
         assertThatThrownBy(
                 () -> {
                     CourseInfoUpdateRequest courseInfoUpdateRequest =
-                            CourseFixture.createCourseInfoUpdateRequest(course1_2.getTitle());
+                            CourseFixture.createCourseInfoUpdateRequest(course1_2.getTitle(), null);
 
                     courseValidator.validateForUpdate(course1_1, courseInfoUpdateRequest);
                 }).isInstanceOfSatisfying(ValidationException.class, e -> {

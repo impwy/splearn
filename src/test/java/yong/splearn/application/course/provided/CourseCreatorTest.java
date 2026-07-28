@@ -30,8 +30,14 @@ class CourseCreatorTest extends BaseApplicationServiceTest {
         Course course = courseCreator.create(CourseFixture.createCourseCreateRequest(instructor.getId(), null));
 
         Course updated = courseCreator.updateInfo(course.getId(),
-                                                  CourseFixture.createCourseInfoUpdateRequest("Updated"));
+                                                  CourseFixture.createCourseInfoUpdateRequest("Updated", null));
 
         assertThat(updated.getTitle()).isEqualTo("Updated");
+
+        Course updated2 = courseCreator.updateInfo(course.getId(),
+                                                  CourseFixture.createCourseInfoUpdateRequest("UPDATED", "Updated"));
+
+        assertThat(updated2.getTitle()).isEqualTo("UPDATED");
+        assertThat(updated2.getDetail().getDescription()).isEqualTo("Updated");
     }
 }
