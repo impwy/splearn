@@ -7,25 +7,21 @@ import org.junit.jupiter.api.Test;
 
 import lombok.RequiredArgsConstructor;
 import yong.splearn.application.instructor.required.InstructorRepository;
-import yong.splearn.application.member.required.MemberRepository;
 import yong.splearn.domain.instructor.Instructor;
 import yong.splearn.domain.instructor.InstructorFixture;
 import yong.splearn.domain.instructor.InstructorStatus;
-import yong.splearn.domain.member.Member;
-import yong.splearn.domain.member.MemberFixture;
-import yong.support.stereotype.ApplicationServiceTest;
+import yong.splearn.support.stereotype.ApplicationServiceTest;
+import yong.splearn.support.test.BaseApplicationServiceTest;
 
 @ApplicationServiceTest
 @RequiredArgsConstructor
-class InstructorApplicationTest {
+class InstructorApplicationTest extends BaseApplicationServiceTest {
     final InstructorApplication instructorApplication;
     final InstructorRepository instructorRepository;
-    final MemberRepository memberRepository;
 
     @Test
     void apply() {
-        Member member = MemberFixture.createActiveMember();
-        memberRepository.save(member);
+        prepareMember();
 
         Instructor instructor = instructorApplication.apply(InstructorFixture.createApplyRequest(member));
 
@@ -37,13 +33,12 @@ class InstructorApplicationTest {
 
     @Test
     void duplicateApply() {
-        Member member = MemberFixture.createActiveMember();
-        memberRepository.save(member);
+        prepareMember();
 
         instructorApplication.apply(InstructorFixture.createApplyRequest(member));
 
         assertThatThrownBy(() -> instructorApplication.apply(InstructorFixture.createApplyRequest(member))
-                ).isInstanceOf(DuplicateInstructorApplicationException.class);
+        ).isInstanceOf(DuplicateInstructorApplicationException.class);
     }
 
     @Test
@@ -61,8 +56,7 @@ class InstructorApplicationTest {
     }
 
     private Instructor preparePendingInstructor() {
-        Member member = MemberFixture.createActiveMember();
-        memberRepository.save(member);
+        prepareMember();
 
         return instructorApplication.apply(InstructorFixture.createApplyRequest(member));
     }

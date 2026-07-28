@@ -5,23 +5,19 @@ import static org.assertj.core.api.Assertions.assertThat;
 import org.junit.jupiter.api.Test;
 
 import lombok.RequiredArgsConstructor;
-import yong.splearn.application.member.provided.MemberRegister;
 import yong.splearn.domain.instructor.Instructor;
-import yong.splearn.domain.member.Member;
-import yong.splearn.domain.member.MemberFixture;
-import yong.support.stereotype.ApplicationServiceTest;
+import yong.splearn.support.stereotype.ApplicationServiceTest;
+import yong.splearn.support.test.BaseApplicationServiceTest;
 
 @ApplicationServiceTest
 @RequiredArgsConstructor
-class InstructorFinderTest {
+class InstructorFinderTest extends BaseApplicationServiceTest {
     final InstructorFinder instructorFinder;
     final InstructorApplication instructorApplication;
-    final MemberRegister memberRegister;
 
     @Test
     void findByMember() {
-        Member member = memberRegister.register(MemberFixture.createMemberRegisterRequest());
-        member = memberRegister.activate(member.getId());
+        prepareMember();
 
         Instructor instructor = instructorApplication.apply(new InstructorApplyRequest(member.getId()));
 

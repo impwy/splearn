@@ -13,7 +13,7 @@ import yong.splearn.domain.member.Member;
 import yong.splearn.domain.member.MemberFixture;
 import yong.splearn.domain.member.MemberInfoUpdateRequest;
 import yong.splearn.domain.member.MemberStatus;
-import yong.support.stereotype.ApplicationServiceTest;
+import yong.splearn.support.stereotype.ApplicationServiceTest;
 
 @ApplicationServiceTest
 record MemberRegisterTest(MemberRegister memberRegister, EntityManager entityManager) {

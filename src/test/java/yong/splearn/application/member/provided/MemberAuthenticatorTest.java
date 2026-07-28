@@ -8,7 +8,7 @@ import org.junit.jupiter.api.Test;
 import lombok.RequiredArgsConstructor;
 import yong.splearn.domain.member.Member;
 import yong.splearn.domain.member.MemberFixture;
-import yong.support.stereotype.ApplicationServiceTest;
+import yong.splearn.support.stereotype.ApplicationServiceTest;
 
 @ApplicationServiceTest
 @RequiredArgsConstructor
