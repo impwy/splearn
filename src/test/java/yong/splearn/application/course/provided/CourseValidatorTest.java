@@ -42,4 +42,26 @@ class CourseValidatorTest extends BaseApplicationServiceTest {
                                           new CourseCreateRequest(instructor2.getId(), "Clean Spring", null));
     }
 
+    @Test
+    void titleDuplicationForUpdate() {
+        var instructor1 = prepareInstructor();
+        var instructor2 = prepareInstructor();
+
+        Course course1_1 = courseRepository.save(CourseFixture.createCourse(instructor1, "Clean Spring"));
+        Course course1_2 = courseRepository.save(CourseFixture.createCourse(instructor1, "Clean Code"));
+        Course course2 = courseRepository.save(CourseFixture.createCourse(instructor2, "Clean Spring"));
+
+        courseValidator.validateForUpdate(course1_1,
+                                          CourseFixture.createCourseInfoUpdateRequest(course1_1.getTitle()));
+
+        assertThatThrownBy(
+                () -> {
+                    CourseInfoUpdateRequest courseInfoUpdateRequest =
+                            CourseFixture.createCourseInfoUpdateRequest(course1_2.getTitle());
+
+                    courseValidator.validateForUpdate(course1_1, courseInfoUpdateRequest);
+                }).isInstanceOfSatisfying(ValidationException.class, e -> {
+            assertThat(e.getErrors()).hasSize(1);
+        });
+    }
 }

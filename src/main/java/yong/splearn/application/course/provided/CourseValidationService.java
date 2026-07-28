@@ -5,6 +5,7 @@ import java.util.List;
 
 import lombok.RequiredArgsConstructor;
 import yong.splearn.application.course.required.CourseRepository;
+import yong.splearn.domain.course.Course;
 import yong.splearn.domain.instructor.Instructor;
 import yong.splearn.support.exception.ValidationException;
 import yong.splearn.support.stereotype.ApplicationService;
@@ -21,9 +22,22 @@ public class CourseValidationService implements CourseValidator {
 
         List<String> errors = new ArrayList<>();
 
-        checkTitleDuplication(instructor, createRequest.title(), errors);
+        checkTitleDuplicationForCreate(instructor, createRequest.title(), errors);
         checkBannedWords(createRequest.title(), errors);
         checkBannedWords(createRequest.description(), errors);
+
+        if (!errors.isEmpty()) {
+            throw new ValidationException(errors);
+        }
+    }
+
+    @Override
+    public void validateForUpdate(Course course, CourseInfoUpdateRequest infoUpdateRequest) {
+        List<String> errors = new ArrayList<>();
+
+        checkTitleDuplicationForUpdate(course, course.getInstructor(), infoUpdateRequest.title(), errors);
+        checkBannedWords(infoUpdateRequest.title(), errors);
+        checkBannedWords(infoUpdateRequest.description(), errors);
 
         if (!errors.isEmpty()) {
             throw new ValidationException(errors);
@@ -34,10 +48,20 @@ public class CourseValidationService implements CourseValidator {
         // TODO
     }
 
-    private void checkTitleDuplication(Instructor instructor, String title,
-                                       List<String> errors) {
+    private void checkTitleDuplicationForCreate(Instructor instructor, String title,
+                                                List<String> errors) {
         if (courseRepository.findByInstructorAndTitle(instructor, title).isPresent()) {
-            errors.add("이미 사용중인 강의 제목입니다 " + title);
+            errors.add("이미 사용중인 강의 제목입니다 title: " + title);
         }
+    }
+
+    private void checkTitleDuplicationForUpdate(Course course, Instructor instructor, String title,
+                                                List<String> errors) {
+        courseRepository.findByInstructorAndTitle(instructor, title).ifPresent(found -> {
+            if (!found.equals(course)) {
+                errors.add("이미 사용중인 강의 제목입니다 title: " + title);
+
+            }
+        });
     }
 }

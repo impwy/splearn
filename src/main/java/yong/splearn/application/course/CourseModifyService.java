@@ -5,10 +5,12 @@ import yong.splearn.application.course.provided.CourseCreateRequest;
 import yong.splearn.application.course.provided.CourseCreator;
 import yong.splearn.application.course.provided.CourseFinder;
 import yong.splearn.application.course.provided.CourseInfoUpdateRequest;
+import yong.splearn.application.course.provided.CourseValidator;
 import yong.splearn.application.course.required.CourseRepository;
 import yong.splearn.application.instructor.provided.InstructorFinder;
 import yong.splearn.domain.course.Course;
 import yong.splearn.domain.instructor.Instructor;
+import yong.splearn.support.exception.ValidationException;
 import yong.splearn.support.stereotype.ValidatedApplicationService;
 
 @ValidatedApplicationService
@@ -16,20 +18,29 @@ import yong.splearn.support.stereotype.ValidatedApplicationService;
 public class CourseModifyService implements CourseCreator {
     private final CourseRepository courseRepository;
     private final CourseFinder courseFinder;
+    private final CourseValidator courseValidator;
     private final InstructorFinder instructorFinder;
 
     @Override
-    public Course create(CourseCreateRequest createRequest) {
-        // 1. instructor 찾기
+    public Course create(CourseCreateRequest createRequest) throws ValidationException {
         Instructor instructor = instructorFinder.find(createRequest.instructorId());
-        // 2. validate check
 
-        // 3. save
-        return null;
+        courseValidator.validateForCreate(instructor, createRequest);
+
+        Course course = new Course(instructor, createRequest.title(), createRequest.description());
+
+        return courseRepository.save(course);
     }
 
     @Override
-    public Course updateInfo(Long courseId, CourseInfoUpdateRequest infoUpdateRequest) {
-        return null;
+    public Course updateInfo(Long courseId, CourseInfoUpdateRequest infoUpdateRequest)
+            throws ValidationException {
+        Course course = courseFinder.find(courseId);
+
+        courseValidator.validateForUpdate(course, infoUpdateRequest);
+
+        course.updateInfo(infoUpdateRequest.toInfo());
+
+        return courseRepository.save(course);
     }
 }
