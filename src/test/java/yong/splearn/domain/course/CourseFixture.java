@@ -38,8 +38,7 @@ public class CourseFixture {
         return createCourse(null, null);
     }
 
-    public static @Valid CourseCreateRequest createCourseCreateRequest(Long instructorId,
-                                                                       @Nullable String title) {
+    public static CourseCreateRequest createCourseCreateRequest(Long instructorId, @Nullable String title) {
         return Instancio.of(CourseCreateRequest.class)
                         .set(field(CourseCreateRequest::instructorId), instructorId)
                         .set(field(CourseCreateRequest::title),
