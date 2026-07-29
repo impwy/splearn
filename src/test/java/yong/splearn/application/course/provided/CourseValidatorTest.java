@@ -9,6 +9,7 @@ import lombok.RequiredArgsConstructor;
 import yong.splearn.application.course.required.CourseRepository;
 import yong.splearn.domain.course.Course;
 import yong.splearn.domain.course.CourseFixture;
+import yong.splearn.domain.curriculum.Curriculum;
 import yong.splearn.support.exception.ValidationException;
 import yong.splearn.support.stereotype.ApplicationServiceTest;
 import yong.splearn.support.test.BaseApplicationServiceTest;
@@ -18,6 +19,7 @@ import yong.splearn.support.test.BaseApplicationServiceTest;
 class CourseValidatorTest extends BaseApplicationServiceTest {
     final CourseValidator courseValidator;
     final CourseRepository courseRepository;
+    final CoursePublisher coursePublisher;
 
     @Test
     void titleDuplication() {
@@ -52,16 +54,38 @@ class CourseValidatorTest extends BaseApplicationServiceTest {
         Course course2 = courseRepository.save(CourseFixture.createCourse(instructor2, "Clean Spring"));
 
         courseValidator.validateForUpdate(course1_1,
-                                          CourseFixture.createCourseInfoUpdateRequest(course1_1.getTitle()));
+                                          CourseFixture.createCourseInfoUpdateRequest(course1_1.getTitle(),
+                                                                                      null));
 
         assertThatThrownBy(
                 () -> {
                     CourseInfoUpdateRequest courseInfoUpdateRequest =
-                            CourseFixture.createCourseInfoUpdateRequest(course1_2.getTitle());
+                            CourseFixture.createCourseInfoUpdateRequest(course1_2.getTitle(), null);
 
                     courseValidator.validateForUpdate(course1_1, courseInfoUpdateRequest);
                 }).isInstanceOfSatisfying(ValidationException.class, e -> {
             assertThat(e.getErrors()).hasSize(1);
         });
+    }
+
+    @Test
+    void submitForReviewFailInvalidCurriculum() {
+        Course course = prepareCourse();
+        Curriculum curriculum = prepareCurriculumSectionsAndLessons(course);
+        curriculum.removeLesson(2, 0);
+
+        assertThatThrownBy(() -> coursePublisher.submitForReview(course.getId()))
+                .isInstanceOf(ValidationException.class);
+    }
+
+    @Test
+    void publishFailInvalidCurriculum() {
+        Course course = prepareCourse();
+        Curriculum curriculum = prepareCurriculumSectionsAndLessons(course);
+        coursePublisher.submitForReview(course.getId());
+        curriculum.removeLesson(2, 0);
+
+        assertThatThrownBy(() -> coursePublisher.publish(course.getId()))
+                .isInstanceOf(ValidationException.class);
     }
 }
